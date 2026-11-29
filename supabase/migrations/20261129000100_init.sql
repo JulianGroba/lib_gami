@@ -116,7 +116,8 @@ create table if not exists public.books (
   unique (title, author)
 );
 
-create unique index if not exists books_isbn_key on public.books (isbn) where isbn is not null;
+-- Índice único completo: Postgres permite múltiples NULL y ON CONFLICT (isbn) lo usa.
+create unique index if not exists books_isbn_key on public.books (isbn);
 
 create table if not exists public.news (
   id uuid primary key default gen_random_uuid(),

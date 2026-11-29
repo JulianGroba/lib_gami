@@ -190,13 +190,16 @@ rows.forEach((row, index) => {
   }
 });
 
-printSummary(valid.length, errors);
-
 if (dryRun) {
+  printSummary(valid.length, errors);
   if (errors.length) printErrors(errors);
   console.log("\nDry-run completado. No se ha escrito nada.");
-  process.exit(errors.length ? 1 : 0);
+  process.exitCode = errors.length ? 1 : 0;
+} else {
+  await runImport();
 }
+
+async function runImport() {
 
 let rowsOk = 0;
 const writeErrors: ImportError[] = [];
@@ -256,7 +259,8 @@ if (allErrors.length) printErrors(allErrors);
 if (logError) console.warn(`No se pudo registrar la importación: ${logError.message}`);
 
 console.log(`\nEstado: ${status}. Filas escritas: ${rowsOk}.`);
-process.exit(allErrors.length ? 1 : 0);
+process.exitCode = allErrors.length ? 1 : 0;
+}
 
 // ------------------------------------------------------------
 

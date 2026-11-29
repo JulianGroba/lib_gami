@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "lib-gami",
   "version": "0.1.0",
   "private": true,
@@ -15,7 +15,7 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "test:supabase": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-supabase.ps1",
-    "import:books": "tsx scripts/import-books.ts"
+    "import:books": "tsx scripts/import-books.mts"
   },
   "devDependencies": {
     "@supabase/supabase-js": "^2.119.2",
@@ -26,3 +26,4 @@
     "node": ">=22"
   }
 }
+
