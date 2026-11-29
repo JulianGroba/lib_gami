@@ -18,7 +18,7 @@ No hay app móvil, Expo ni Android. La carpeta `apps/web` es únicamente la web 
 - Web pública con datos de respaldo y panel `/admin` completo (libros, servicios, novedades, consultas, reseñas, ajustes, legales e importación).
 - Esquema Supabase con RLS, seed y smoke test local en Docker; **pendiente** de probar contra un proyecto Supabase real.
 - Build, lint, typecheck y tests pasan.
-- Repositorio público `JulianGroba/lib_gami`; GitHub Pages publica solo `prototipo/`.
+- Repositorio público `JulianGroba/lib_gami`; GitHub Pages publica `prototipo/` y `propuesta/`.
 - **Pendiente de estudiar:** cómo alimentar la base de datos con los datos que ya tiene la librería (TPV, Excel, catálogos de distribuidores, ISBN, fotos). Ver `docs/IMPORTACION.md`.
 
 ## Stack objetivo
