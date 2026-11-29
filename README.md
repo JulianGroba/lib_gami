@@ -17,7 +17,7 @@ Web pública + panel de gestión para **Papelería Librería Gami** (Vigo). Solo
 - **Prototipo y propuesta** conservados como material comercial y demo.
 
 **Demo pública:** <https://juliangroba.github.io/lib_gami/>  
-**Propuesta visual:** [`propuesta/index.html`](propuesta/index.html) · **PDF:** [`propuesta/Propuesta-Web-Gami.pdf`](propuesta/Propuesta-Web-Gami.pdf)
+**Propuesta visual:** <https://juliangroba.github.io/lib_gami/propuesta/> · **PDF:** [`propuesta/Propuesta-Web-Gami.pdf`](propuesta/Propuesta-Web-Gami.pdf)
 
 ## Estado (29 nov 2026)
 
