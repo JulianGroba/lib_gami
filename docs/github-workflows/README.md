@@ -29,6 +29,6 @@ git push
 ## Qué hace cada uno
 
 - `ci.yml`: instala dependencias, ejecuta lint, typecheck, tests, build y el smoke test de Supabase en Docker.
-- `pages.yml`: publica `prototipo/` en GitHub Pages desde GitHub Actions.
+- `pages.yml`: publica `prototipo/` y `propuesta/` en GitHub Pages desde GitHub Actions.
 
 Si activas `pages.yml`, cambia la fuente de Pages a **GitHub Actions** en Settings → Pages. La rama `gh-pages` dejará de ser necesaria.

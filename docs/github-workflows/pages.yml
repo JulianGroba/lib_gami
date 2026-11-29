@@ -27,8 +27,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Preparar sitio (demo + propuesta)
+        run: |
+          mkdir -p .pages/prototipo .pages/propuesta
+          cp prototipo/index.html .pages/index.html
+          cp prototipo/.nojekyll .pages/.nojekyll
+          cp prototipo/index.html .pages/prototipo/index.html
+          cp -r propuesta/. .pages/propuesta/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: prototipo
+          path: .pages
       - id: deployment
         uses: actions/deploy-pages@v4
