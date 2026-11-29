@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Librería Gami · Libros, papelería y plumas en Vigo</title>
+<meta name="description" content="Papelería y librería en el centro de Vigo. Libros, material escolar, plumas estilográficas y encargos. Rúa do Canceleiro, 9. Tel. 986 22 52 92.">
+<meta name="theme-color" content="#f7f2e8">
+<meta property="og:title" content="Librería Gami · Vigo">
+<meta property="og:description" content="Libros, papelería y plumas estilográficas en el centro de Vigo. Si no lo tenemos, lo buscamos.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%232b473a'/%3E%3Ctext x='50' y='72' font-family='Georgia,serif' font-size='66' fill='%23f7f2e8' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f7f2e8;
+    --paper-deep:#efe6d5;
+    --card:#fffdf7;
+    --ink:#1d2b25;
+    --ink-2:#3d4d45;
+    --muted:#6c7a72;
+    --green:#2b473a;
+    --green-dark:#1b2f26;
+    --terra:#b25a3b;
+    --gold:#c39a4f;
+    --line:#ddd2bf;
+    --line-soft:rgba(29,43,37,.12);
+    --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --shadow:0 18px 50px -28px rgba(27,47,38,.45);
+    --radius:20px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+    background:
+      radial-gradient(900px 600px at 85% -10%,rgba(195,154,79,.16),transparent 60%),
+      radial-gradient(700px 500px at -10% 30%,rgba(178,90,59,.07),transparent 65%);
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  p{margin:0 0 1.1em}
+  p:last-child{margin-bottom:0}
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.06;letter-spacing:-.015em;margin:0}
+  h1{font-size:clamp(2.7rem,6.2vw,4.9rem)}
+  h2{font-size:clamp(2rem,4.2vw,3.25rem)}
+  h3{font-size:1.28rem;letter-spacing:-.01em;line-height:1.2}
+  ::selection{background:var(--gold);color:var(--green-dark)}
+  :focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:4px}
+  .wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
+  .skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px}
+  .skip:focus{left:16px}
+
+  /* Barra de propuesta */
+  .promo{background:var(--green-dark);color:#efe9db;font-size:.78rem;letter-spacing:.03em;text-align:center;padding:9px 44px 9px 16px;position:relative;z-index:60}
+  .promo strong{color:#fff;font-weight:600}
+  .promo button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:#efe9db;font-size:1.1rem;line-height:1;cursor:pointer;padding:8px;border-radius:50%}
+  .promo button:hover{background:rgba(255,255,255,.12)}
+
+  /* Cabecera */
+  .site-head{position:sticky;top:0;z-index:50;background:rgba(247,242,232,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+  .site-head.stuck{border-bottom-color:var(--line);box-shadow:0 10px 30px -24px rgba(27,47,38,.5)}
+  .head-inner{display:flex;align-items:center;gap:28px;min-height:78px}
+  .brand{display:flex;align-items:center;gap:13px;flex:0 0 auto}
+  .brand-mark{width:44px;height:44px;border:1px solid var(--green);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:1.5rem;color:var(--green);background:rgba(255,253,247,.6)}
+  .brand-name{font-family:var(--serif);font-size:1.42rem;line-height:1;letter-spacing:.01em}
+  .brand-sub{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.19em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+  .nav{display:flex;align-items:center;gap:26px;margin-left:auto}
+  .nav a{font-size:.88rem;color:var(--ink-2);position:relative;padding:6px 0}
+  .nav a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--terra);transition:width .25s}
+  .nav a:hover::after{width:100%}
+  .head-cta{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--green);color:var(--green);padding:10px 17px;border-radius:999px;font-size:.82rem;font-weight:600;letter-spacing:.02em;transition:background .2s,color .2s}
+  .head-cta:hover{background:var(--green);color:var(--paper)}
+  .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);background:var(--card);border-radius:50%;align-items:center;justify-content:center;cursor:pointer}
+  .burger span{display:block;width:18px;height:1.5px;background:var(--ink);position:relative}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:1.5px;background:var(--ink);transition:transform .25s}
+  .burger span::before{top:-5px}.burger span::after{top:5px}
+
+  /* Botones */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 23px;border-radius:999px;font-size:.92rem;font-weight:600;letter-spacing:.01em;border:1px solid transparent;transition:transform .2s,background .2s,color .2s,box-shadow .2s;cursor:pointer}
+  .btn svg{width:17px;height:17px;flex:0 0 auto}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--green);color:#fbf7ec;box-shadow:0 12px 26px -16px rgba(27,47,38,.8)}
+  .btn-primary:hover{background:var(--green-dark)}
+  .btn-ghost{border-color:var(--line);color:var(--ink);background:rgba(255,253,247,.5)}
+  .btn-ghost:hover{border-color:var(--green);background:var(--card)}
+  .btn-light{background:var(--paper);color:var(--green-dark)}
+  .btn-light:hover{background:#fff}
+  .btn-outline-light{border-color:rgba(247,242,232,.5);color:var(--paper)}
+  .btn-outline-light:hover{border-color:var(--paper);background:rgba(255,255,255,.07)}
+  .btn-wa{background:#1f7a4d;color:#fff}
+  .btn-wa:hover{background:#17613d}
+
+  /* Hero */
+  .hero{padding:clamp(48px,7vw,86px) 0 clamp(46px,6vw,70px);position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(32px,5vw,64px);align-items:center}
+  .eyebrow{display:flex;align-items:center;gap:12px;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:22px}
+  .eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.65}
+  h1 em{font-style:italic;color:var(--terra)}
+  .lead{font-size:clamp(1.02rem,1.5vw,1.16rem);color:var(--ink-2);max-width:52ch;margin-top:24px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .trust{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:26px;font-size:.8rem;color:var(--muted)}
+  .stars{color:var(--gold);letter-spacing:.12em;font-size:.9rem}
+  .trust b{color:var(--ink);font-weight:600}
+  .dot-sep{width:4px;height:4px;border-radius:50%;background:var(--line);display:inline-block}
+
+  /* Bodegón de libros */
+  .still{position:relative;display:flex;justify-content:center}
+  .still-frame{position:relative;width:min(100%,430px);padding:34px 30px 30px;background:linear-gradient(150deg,#eee4d1 0%,#f9f3e7 55%,#e9ddc6 100%);border:1px solid var(--line);border-radius:240px 240px 22px 22px;box-shadow:var(--shadow)}
+  .still-frame::after{content:"";position:absolute;inset:10px;border:1px solid rgba(43,71,58,.18);border-radius:230px 230px 15px 15px;pointer-events:none}
+  .still-cap{text-align:center;font-family:var(--serif);font-size:1.02rem;letter-spacing:.04em;color:var(--green);margin-bottom:24px}
+  .books{display:flex;align-items:flex-end;justify-content:center;gap:6px;height:300px;padding:0 6px}
+  .book{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;padding:14px 6px;border-radius:3px 6px 6px 3px;font-family:var(--serif);font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;box-shadow:inset -7px 0 10px rgba(0,0,0,.18),3px 5px 12px rgba(27,47,38,.22);border-left:3px solid rgba(255,255,255,.18)}
+  .b1{height:272px;width:47px;background:#2b473a;color:#efe6d5}
+  .b2{height:300px;width:56px;background:#b25a3b;color:#fbf3e4}
+  .b3{height:246px;width:40px;background:#c39a4f;color:#1d2b25}
+  .b4{height:286px;width:52px;background:#f1e8d6;color:#2b473a;border-left-color:rgba(43,71,58,.18)}
+  .b5{height:258px;width:44px;background:#3f5866;color:#f3ead9}
+  .b6{height:292px;width:50px;background:#7c3f35;color:#f7e9d6}
+  .still-note{position:absolute;left:-14px;bottom:24px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);box-shadow:0 10px 24px -18px rgba(27,47,38,.6);transform:rotate(-2deg)}
+  .stamp{position:absolute;right:-16px;top:26px;width:92px;height:92px;border-radius:50%;background:var(--green-dark);color:#f7f2e8;display:grid;place-content:center;text-align:center;transform:rotate(8deg);box-shadow:0 14px 30px -18px rgba(0,0,0,.65)}
+  .stamp b{display:block;font-family:var(--serif);font-size:1.45rem;line-height:1}
+  .stamp small{display:block;font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;margin-top:4px;opacity:.8}
+
+  /* Secciones */
+  section{position:relative}
+  .section{padding:clamp(58px,8vw,100px) 0}
+  .section-head{max-width:720px;margin-bottom:clamp(30px,4vw,48px)}
+  .section-head p{color:var(--ink-2);font-size:1.02rem;margin-top:16px;max-width:60ch}
+  .kicker{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:14px}
+
+  /* Tarjetas */
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px 24px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#cfc2aa}
+  .card .ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(43,71,58,.07);color:var(--green);margin-bottom:18px}
+  .card .ico svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .card p{font-size:.9rem;color:var(--ink-2);margin-top:9px}
+  .card .num{position:absolute;right:18px;top:14px;font-family:var(--serif);font-size:.8rem;color:var(--muted);opacity:.55}
+
+  /* Banda oscura */
+  .band{background:var(--green-dark);color:#f3ecdd;position:relative;overflow:hidden}
+  .band::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 420px at 80% 0%,rgba(195,154,79,.18),transparent 65%);pointer-events:none}
+  .band .kicker{color:var(--gold)}
+  .band .section-head p{color:rgba(243,236,221,.76)}
+  .covers{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
+  .cover{display:flex;flex-direction:column;gap:14px;group}
+  .cover-art{aspect-ratio:3/4;border-radius:4px 10px 10px 4px;padding:22px 18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset -10px 0 18px rgba(0,0,0,.16),8px 14px 30px -18px rgba(0,0,0,.8);position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+  .cover-art::after{content:"";position:absolute;left:12px;top:0;bottom:0;width:1px;background:rgba(255,255,255,.22)}
+  .cover:hover .cover-art{transform:translateY(-7px) rotate(-1.2deg);box-shadow:inset -10px 0 18px rgba(0,0,0,.18),12px 22px 40px -20px rgba(0,0,0,.85)}
+  .cover-art .c-kicker{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+  .cover-art h3{font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.02}
+  .cover-art .c-foot{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+  .c1{background:#b25a3b;color:#fbf1df}
+  .c2{background:#e9dcc3;color:#2b473a}
+  .c3{background:#3f5866;color:#f1e8d6}
+  .c4{background:#c39a4f;color:#1d2b25}
+  .cover-link{font-size:.78rem;letter-spacing:.04em;color:rgba(243,236,221,.75);display:inline-flex;align-items:center;gap:7px;border-bottom:1px solid transparent;align-self:flex-start;padding-bottom:2px}
+  .cover-link:hover{color:#fff;border-bottom-color:rgba(255,255,255,.5)}
+  .band-note{margin-top:34px;padding-top:22px;border-top:1px solid rgba(243,236,221,.16);font-size:.84rem;color:rgba(243,236,221,.72);display:flex;gap:10px;align-items:flex-start}
+  .band-note svg{width:18px;height:18px;flex:0 0 auto;margin-top:2px;stroke:var(--gold);fill:none;stroke-width:1.5}
+
+  /* Servicios */
+  .services{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,56px);align-items:start}
+  .service-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .service-list li{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .service-list .s-num{font-family:var(--serif);font-size:.95rem;color:var(--terra);padding-top:3px}
+  .service-list h3{margin-bottom:6px}
+  .service-list p{font-size:.92rem;color:var(--ink-2);margin:0;max-width:48ch}
+  .quote-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;box-shadow:var(--shadow);position:relative}
+  .quote-card::before{content:"“";font-family:var(--serif);font-size:5rem;line-height:.6;color:var(--gold);display:block;margin-bottom:12px}
+  .quote-card blockquote{margin:0;font-family:var(--serif);font-size:1.18rem;line-height:1.45;color:var(--ink)}
+  .quote-meta{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line-soft);font-size:.78rem;color:var(--muted)}
+  .quote-avatar{width:36px;height:36px;border-radius:50%;background:var(--paper-deep);display:grid;place-items:center;font-family:var(--serif);color:var(--green);font-size:1rem}
+  .quote-meta b{display:block;color:var(--ink);font-size:.82rem;font-weight:600}
+  .helper{margin-top:22px;background:rgba(195,154,79,.12);border:1px solid rgba(195,154,79,.35);border-radius:16px;padding:20px 22px}
+  .helper p{font-size:.9rem;color:var(--ink-2);margin-bottom:14px}
+  .helper strong{color:var(--ink)}
+
+  /* Reseñas */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .review{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}
+  .review .stars{font-size:.82rem}
+  .review p{font-family:var(--serif);font-size:1.02rem;line-height:1.5;color:var(--ink-2);margin:0;flex:1}
+  .review footer{font-size:.72rem;color:var(--muted);letter-spacing:.03em;border-top:1px solid var(--line-soft);padding-top:12px}
+  .review footer b{color:var(--ink);font-weight:600}
+  .rating-big{font-family:var(--serif);font-size:2.7rem;line-height:1;color:var(--green);letter-spacing:-.02em}
+
+  /* Visítanos */
+  .visit{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(30px,5vw,54px);align-items:stretch}
+  .info-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(26px,4vw,36px);box-shadow:var(--shadow)}
+  .info-block{padding:18px 0;border-bottom:1px solid var(--line-soft)}
+  .info-block:first-child{padding-top:0}
+  .info-block:last-of-type{border-bottom:0;padding-bottom:0}
+  .info-label{font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  .info-value{font-size:1.02rem;line-height:1.5}
+  .info-value a{border-bottom:1px solid var(--line);padding-bottom:1px}
+  .info-value a:hover{border-color:var(--terra);color:var(--terra)}
+  .hours{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:4px}
+  .hours td{padding:5px 0;vertical-align:top}
+  .hours td:last-child{text-align:right;color:var(--ink-2);white-space:nowrap}
+  .hours tr.is-today td{color:var(--terra);font-weight:600}
+  .hours .today-tag{display:inline-block;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;background:var(--terra);color:#fff;padding:2px 6px;border-radius:99px;margin-left:7px;vertical-align:1px;font-weight:600}
+  .visit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .map-card{position:relative;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;min-height:380px;background:#e9e1ce;box-shadow:var(--shadow)}
+  .map-art{position:absolute;inset:0;background:
+    linear-gradient(115deg,transparent 46%,rgba(255,253,247,.9) 46.4%,rgba(255,253,247,.9) 50%,transparent 50.4%),
+    linear-gradient(25deg,transparent 32%,rgba(255,253,247,.85) 32.4%,rgba(255,253,247,.85) 35.5%,transparent 35.9%),
+    linear-gradient(160deg,transparent 66%,rgba(176,196,199,.55) 66.4%,rgba(176,196,199,.55) 76%,transparent 76.4%),
+    repeating-linear-gradient(0deg,rgba(43,71,58,.07) 0 1px,transparent 1px 44px),
+    repeating-linear-gradient(90deg,rgba(43,71,58,.07) 0 1px,transparent 1px 44px),
+    #efe7d7}
+  .map-block{position:absolute;background:rgba(255,253,247,.55);border:1px solid rgba(43,71,58,.12);border-radius:4px}
+  .mb1{left:8%;top:14%;width:22%;height:18%;transform:rotate(-4deg)}
+  .mb2{left:62%;top:10%;width:28%;height:22%;transform:rotate(3deg)}
+  .mb3{left:12%;top:62%;width:26%;height:24%;transform:rotate(2deg)}
+  .mb4{left:66%;top:64%;width:24%;height:18%;transform:rotate(-3deg)}
+  .pin{position:absolute;left:49%;top:43%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center}
+  .pin-dot{width:20px;height:20px;border-radius:50%;background:var(--terra);border:4px solid var(--card);box-shadow:0 0 0 1px rgba(178,90,59,.5),0 8px 18px -8px rgba(0,0,0,.5);position:relative;z-index:2}
+  .pin-ring{position:absolute;left:50%;top:10px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--terra);transform:translate(-50%,-50%);animation:pulse 2.4s ease-out infinite}
+  @keyframes pulse{0%{opacity:.75;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(3.4)}}
+  .pin-label{margin-top:9px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 13px;text-align:center;box-shadow:0 10px 22px -16px rgba(27,47,38,.8);white-space:nowrap}
+  .pin-label b{display:block;font-family:var(--serif);font-size:.9rem;line-height:1.1}
+  .pin-label span{font-size:.62rem;color:var(--muted);letter-spacing:.04em}
+  .map-cta{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,253,247,.95);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:.8rem}
+  .map-cta span{color:var(--ink-2)}
+  .map-cta a{font-weight:600;color:var(--green);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .map-cta a:hover{color:var(--terra)}
+
+  /* Formulario */
+  .ask{background:linear-gradient(160deg,#efe6d5 0%,#f7f2e8 70%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .ask-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,60px);align-items:start}
+  .ask-copy p{color:var(--ink-2);font-size:1rem;max-width:44ch}
+  .ask-copy .small{font-size:.8rem;color:var(--muted);margin-top:18px;display:flex;gap:8px;align-items:flex-start}
+  .ask-copy .small svg{width:16px;height:16px;flex:0 0 auto;margin-top:3px;stroke:var(--terra);fill:none;stroke-width:1.6}
+  form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(24px,3.5vw,34px);box-shadow:var(--shadow)}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{margin-bottom:15px}
+  label{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);font-weight:600;margin-bottom:6px}
+  input,textarea{width:100%;font-family:var(--sans);font-size:.94rem;color:var(--ink);background:#fbf8f0;border:1px solid var(--line);border-radius:10px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+  input:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(43,71,58,.12)}
+  textarea{resize:vertical;min-height:96px}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:.74rem;color:var(--muted);line-height:1.5;margin:4px 0 18px}
+  .check input{width:16px;height:16px;margin-top:2px;accent-color:var(--green);flex:0 0 auto}
+  .check a{text-decoration:underline;text-underline-offset:2px}
+  .form-note{font-size:.72rem;color:var(--muted);margin-top:12px;text-align:center}
+  .form-ok{display:none;background:rgba(43,71,58,.08);border:1px solid rgba(43,71,58,.25);border-radius:10px;padding:12px 14px;font-size:.85rem;color:var(--green);margin-bottom:14px}
+  .form-ok.show{display:block}
+
+  /* Pie */
+  .site-foot{background:var(--green-dark);color:rgba(243,236,221,.8);padding:clamp(46px,6vw,70px) 0 26px;font-size:.85rem}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:34px;padding-bottom:38px;border-bottom:1px solid rgba(243,236,221,.15)}
+  .foot-brand .brand-mark{border-color:rgba(243,236,221,.4);color:#f3ecdd;background:transparent}
+  .foot-brand .brand-name{color:#f3ecdd}
+  .foot-brand .brand-sub{color:rgba(243,236,221,.55)}
+  .foot-brand p{font-size:.8rem;line-height:1.55;margin-top:16px;max-width:30ch;color:rgba(243,236,221,.6)}
+  .foot-col h4{font-family:var(--sans);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:6px 0 14px;font-weight:600}
+  .foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .foot-col a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .foot-col address{font-style:normal;line-height:1.7;color:rgba(243,236,221,.75)}
+  .foot-col address a{border-bottom:1px solid rgba(243,236,221,.3)}
+  .foot-bottom{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;padding-top:22px;font-size:.7rem;color:rgba(243,236,221,.5);letter-spacing:.02em}
+  .foot-bottom a:hover{color:rgba(243,236,221,.85)}
+
+  /* WhatsApp flotante */
+  .wa-float{position:fixed;right:20px;bottom:20px;z-index:45;width:56px;height:56px;border-radius:50%;background:#1f7a4d;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transition:transform .2s,background .2s}
+  .wa-float:hover{transform:scale(1.06);background:#17613d}
+  .wa-float svg{width:28px;height:28px;fill:currentColor}
+  .wa-float span{position:absolute;right:66px;background:var(--ink);color:var(--paper);font-size:.72rem;padding:6px 10px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+  .wa-float:hover span{opacity:1}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0ms)}
+  .reveal.in{opacity:1;transform:none}
+  html.force-static .reveal{opacity:1!important;transform:none!important;transition:none!important}
+
+  /* Responsive */
+  @media (max-width:1000px){
+    .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line);padding:18px 24px 24px;flex-direction:column;align-items:flex-start;gap:0;box-shadow:0 20px 30px -24px rgba(27,47,38,.5)}
+    .nav.open{display:flex}
+    .nav a{width:100%;padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:1rem}
+    .nav a::after{display:none}
+    .nav .head-cta{margin-top:16px}
+    .burger{display:flex}
+    .head-cta{display:none}
+    .hero-grid{grid-template-columns:1fr}
+    .still{order:-1;margin-bottom:8px}
+    .still-frame{width:min(100%,360px);padding:26px 22px 22px}
+    .books{height:230px}
+    .b1{height:210px}.b2{height:230px}.b3{height:190px}.b4{height:220px}.b5{height:200px}.b6{height:224px}
+    .still-note{left:6px;bottom:14px}
+    .stamp{right:2px;top:12px;width:78px;height:78px}
+    .grid-4{grid-template-columns:repeat(2,1fr)}
+    .covers{grid-template-columns:repeat(2,1fr)}
+    .services,.visit,.ask-grid{grid-template-columns:1fr}
+    .reviews{grid-template-columns:1fr}
+    .map-card{min-height:340px}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:28px}
+  }
+  @media (max-width:620px){
+    body{font-size:16px;overflow-x:clip}
+    .wrap{width:calc(100% - 32px)}
+    .hero-grid > *{min-width:0}
+    .books{gap:4px;height:214px;padding:0}
+    .b1{height:192px;width:36px}
+    .b2{height:214px;width:42px}
+    .b3{height:176px;width:31px}
+    .b4{height:202px;width:39px}
+    .b5{height:184px;width:33px}
+    .b6{height:208px;width:38px}
+    .book{font-size:.66rem;padding:10px 4px}
+    .still-note{left:0;font-size:.58rem;padding:8px 10px}
+    .stamp{right:-2px;top:10px;width:68px;height:68px}
+    .stamp b{font-size:1.15rem}
+    .stamp small{font-size:.44rem}
+    .head-inner{min-height:68px;gap:12px}
+    .brand-mark{width:38px;height:38px;font-size:1.3rem}
+    .brand-name{font-size:1.25rem}
+    .brand-sub{font-size:.55rem}
+    .hero{padding-top:34px}
+    .hero-actions .btn{flex:1 1 auto}
+    .grid-4,.covers{grid-template-columns:1fr}
+    .covers{gap:26px}
+    .cover-art{aspect-ratio:5/4}
+    .no-mobile{display:none}
+    .field-row{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .map-cta{flex-direction:column;align-items:flex-start;gap:6px}
+    .wa-float{right:14px;bottom:14px;width:52px;height:52px}
+    .promo{font-size:.68rem;text-align:left;padding-right:38px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<div class="promo" id="promo">
+  <strong>Demostración de propuesta.</strong> Los textos, fotos y datos están pendientes de validación con la librería.
+  <button type="button" aria-label="Cerrar aviso" onclick="document.getElementById('promo').remove()">×</button>
+</div>
+
+<header class="site-head" id="top">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="Librería Gami, inicio">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span>
+        <span class="brand-name">Gami</span>
+        <span class="brand-sub">Papelería · Librería</span>
+      </span>
+    </a>
+    <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav" id="burger"><span></span></button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#libreria">La librería</a>
+      <a href="#encontraras">Qué encontrarás</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#visitanos">Visítanos</a>
+      <a class="head-cta" href="tel:+34986225292">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
+        986 22 52 92
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Rúa do Canceleiro, 9 · Vigo</p>
+        <h1>Una librería de barrio, con todo lo que buscas <em>y el consejo que no encuentras online.</em></h1>
+        <p class="lead">Libros, papelería y plumas estilográficas en el centro de Vigo. Si no lo tenemos, lo buscamos: dinos qué necesitas y te avisamos cuando llegue.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://maps.app.goo.gl/Bx5o1eCs8eZjUEjw6" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Cómo llegar
+          </a>
+          <a class="btn btn-ghost" href="tel:+34986225292">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
+            Llámanos
+          </a>
+        </div>
+        <div class="trust">
+          <span><span class="stars" aria-hidden="true">★★★★★</span> <b>4,6</b> en Google · 26 reseñas</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span>Abierto de lunes a sábado</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span>Encargos sin compromiso</span>
+        </div>
+      </div>
+
+      <div class="still" aria-hidden="true">
+        <div class="still-frame">
+          <p class="still-cap">Gami · Vigo</p>
+          <div class="books">
+            <div class="book b1"><span>Galicia</span></div>
+            <div class="book b2"><span>Narrativa</span></div>
+            <div class="book b3"><span>Poesía</span></div>
+            <div class="book b4"><span>Papelería</span></div>
+            <div class="book b5"><span>Infantil</span></div>
+            <div class="book b6"><span>Vigo</span></div>
+          </div>
+          <div class="still-note">Lun–Vie · 10:00–13:30 / 17:00–20:00</div>
+        </div>
+        <div class="stamp"><b>4,6</b><small>Google · 26</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LA LIBRERÍA -->
+  <section class="section" id="libreria">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">La librería</p>
+        <h2>De barrio, de confianza, de las de siempre.</h2>
+        <p>Gami es una papelería y librería en el centro de Vigo. Un sitio para entrar a por un cuaderno y salir con una novela, para preguntar por ese libro que no encuentras en ningún sitio y para descubrir una pluma que no sabías que necesitabas.</p>
+      </div>
+      <div class="grid-4">
+        <article class="card reveal" style="--d:0ms">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></div>
+          <h3>Libros con criterio</h3>
+          <p>Narrativa, clásicos, infantil y juvenil, libros en galego y novedades. Te ayudamos a elegir, no solo a comprar.</p>
+        </article>
+        <article class="card reveal" style="--d:80ms">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 21 3.5-1L17.6 8.9a2.1 2.1 0 0 0-3-3L3.5 17 3 21Z"/><path d="m14 6 4 4"/></svg></div>
+          <h3>Papelería completa</h3>
+          <p>Cuadernos, agendas, material escolar, Bellas Artes y detalles para regalar. Lo de todos los días y lo que no se encuentra fácil.</p>
+        </article>
+        <article class="card reveal" style="--d:160ms">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 10l-7 11-7-11 7-7Z"/><circle cx="12" cy="10" r="1.4"/></svg></div>
+          <h3>Plumas y escritura</h3>
+          <p>Estilográficas, tintas y recambios. Asesoramiento de verdad para dar con la pluma que se adapta a tu forma de escribir.</p>
+        </article>
+        <article class="card reveal" style="--d:240ms">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg></div>
+          <h3>Encargos sin prisa</h3>
+          <p>Si no lo tenemos, lo buscamos. Dinos el título y te avisamos en cuanto llegue a la librería.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELECCIÓN -->
+  <section class="section band" id="encontraras">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Para empezar a mirar</p>
+        <h2>Cuatro estanterías para perderte.</h2>
+        <p>Una pequeña muestra de lo que puedes encontrar en la tienda. ¿Buscas algo concreto? Escríbenos y lo comprobamos por ti.</p>
+      </div>
+      <div class="covers">
+        <article class="cover reveal" style="--d:0ms">
+          <div class="cover-art c1">
+            <span class="c-kicker">Estantería 01</span>
+            <h3>Narrativa</h3>
+            <span class="c-foot">Novela · Clásicos · Nuevas voces</span>
+          </div>
+          <a class="cover-link" href="#encargos">Consultar disponibilidad <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="cover reveal" style="--d:80ms">
+          <div class="cover-art c2">
+            <span class="c-kicker">Estantería 02</span>
+            <h3>Infantil y juvenil</h3>
+            <span class="c-foot">Álbum · Primera lectura · Juvenil</span>
+          </div>
+          <a class="cover-link" href="#encargos">Consultar disponibilidad <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="cover reveal" style="--d:160ms">
+          <div class="cover-art c3">
+            <span class="c-kicker">Estantería 03</span>
+            <h3>Galicia</h3>
+            <span class="c-foot">Historia · Paisaje · Autores</span>
+          </div>
+          <a class="cover-link" href="#encargos">Consultar disponibilidad <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="cover reveal" style="--d:240ms">
+          <div class="cover-art c4">
+            <span class="c-kicker">Estantería 04</span>
+            <h3>Escritura</h3>
+            <span class="c-foot">Plumas · Tintas · Cuadernos</span>
+          </div>
+          <a class="cover-link" href="#encargos">Consultar disponibilidad <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+      <p class="band-note reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></svg>
+        <span>No vendemos online: te guardamos el libro y lo recoges en la librería. Así seguimos haciendo lo que mejor sabemos hacer, atender bien.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="section" id="servicios">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Cómo te ayudamos</p>
+        <h2>Más que una tienda: una librería que te busca los libros.</h2>
+        <p>Estos son los servicios que más nos piden. Si tienes una duda, llámanos o pásate: siempre es más fácil hablando.</p>
+      </div>
+      <div class="services">
+        <ol class="service-list reveal">
+          <li>
+            <span class="s-num">01</span>
+            <div>
+              <h3>Encargos y búsquedas</h3>
+              <p>Dinos el título, el autor o la materia. Lo buscamos, te decimos precio y plazo, y te avisamos cuando esté listo.</p>
+            </div>
+          </li>
+          <li>
+            <span class="s-num">02</span>
+            <div>
+              <h3>Libros de texto y material escolar</h3>
+              <p>Listas de los colegios de Vigo, reservas de lotes y recogida en tienda. En septiembre, mejor avisar con tiempo.</p>
+            </div>
+          </li>
+          <li>
+            <span class="s-num">03</span>
+            <div>
+              <h3>Plumas estilográficas</h3>
+              <p>Asesoramiento, tintas, recambios y puesta a punto. Si es tu primera pluma, te enseñamos sin prisa.</p>
+            </div>
+          </li>
+          <li>
+            <span class="s-num">04</span>
+            <div>
+              <h3>Envoltorio para regalo</h3>
+              <p>Para que salga de la librería listo para regalar. Cuéntanos la ocasión y te ayudamos a elegir.</p>
+            </div>
+          </li>
+        </ol>
+        <aside class="reveal" style="--d:120ms">
+          <div class="quote-card">
+            <blockquote>He comprado una pluma estilográfica y el chico que me atendió súper profesional, muy atento y con muchos conocimientos. Sin duda el mejor sitio de Vigo para comprar plumas estilográficas.</blockquote>
+            <div class="quote-meta">
+              <span class="quote-avatar" aria-hidden="true">L</span>
+              <span><b>Lara Cea</b>Reseña en Google</span>
+              <span class="stars" aria-label="5 estrellas">★★★★★</span>
+            </div>
+          </div>
+          <div class="helper">
+            <p><strong>¿No encuentras un libro?</strong> Escríbenos con el título y te contestamos con disponibilidad y precio. Sin compromiso.</p>
+            <a class="btn btn-primary" href="#encargos">Hacer una consulta</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEÑAS -->
+  <section class="section" id="opiniones" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Lo que dicen los lectores</p>
+        <h2>La mejor crítica es que vuelvan.</h2>
+      </div>
+      <div class="reviews">
+        <article class="review reveal" style="--d:0ms">
+          <span class="stars" aria-label="5 estrellas">★★★★★</span>
+          <p>«Librería y papelería con una amplia variedad de productos. Destaca la amabilidad de los propietarios. Recomendable.»</p>
+          <footer><b>Beatriz</b> · Reseña en Google</footer>
+        </article>
+        <article class="review reveal" style="--d:80ms">
+          <span class="stars" aria-label="5 estrellas">★★★★★</span>
+          <p>«Una buena colección de libros de todos los autores, buena atención al público.»</p>
+          <footer><b>Carlos Bautista</b> · Reseña en Google</footer>
+        </article>
+        <article class="review reveal" style="--d:160ms">
+          <div class="rating-big">4,6<span style="font-size:1rem;color:var(--muted);letter-spacing:0"> / 5</span></div>
+          <span class="stars" aria-label="4,6 de 5 estrellas">★★★★☆</span>
+          <p>26 opiniones en Google. La amabilidad y la variedad de productos son lo que más destacan quienes nos visitan.</p>
+          <footer><b>Google</b> · <a href="https://maps.app.goo.gl/Bx5o1eCs8eZjUEjw6" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:2px">Leer todas las reseñas ↗</a></footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISÍTANOS -->
+  <section class="section" id="visitanos" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Visítanos</p>
+        <h2>En el centro de Vigo, con la puerta abierta.</h2>
+        <p>Estamos en la Rúa do Canceleiro, a un paso del centro. Ven a curiosear, a preguntar por un libro o simplemente a que te recomendemos una lectura.</p>
+      </div>
+      <div class="visit">
+        <div class="info-card reveal">
+          <div class="info-block">
+            <p class="info-label">Dirección</p>
+            <p class="info-value">Rúa do Canceleiro, 9<br>36201 Vigo, Pontevedra</p>
+          </div>
+          <div class="info-block">
+            <p class="info-label">Teléfono</p>
+            <p class="info-value"><a href="tel:+34986225292">986 22 52 92</a></p>
+          </div>
+          <div class="info-block">
+            <p class="info-label">Horario</p>
+            <table class="hours" aria-label="Horario de la librería">
+              <tbody>
+                <tr data-day="1"><td>Lunes a viernes</td><td>10:00–13:30 · 17:00–20:00</td></tr>
+                <tr data-day="6"><td>Sábado</td><td>10:00–13:30</td></tr>
+                <tr data-day="0"><td>Domingo</td><td>Cerrado</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="visit-actions">
+            <a class="btn btn-primary" href="https://maps.app.goo.gl/Bx5o1eCs8eZjUEjw6" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Abrir en Google Maps
+            </a>
+            <a class="btn btn-ghost" href="tel:+34986225292">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
+              Llamar
+            </a>
+          </div>
+        </div>
+
+        <div class="map-card reveal" style="--d:100ms" role="group" aria-label="Mapa orientativo de la ubicación de Librería Gami en Rúa do Canceleiro, 9, Vigo">
+          <div class="map-art" aria-hidden="true">
+            <span class="map-block mb1"></span>
+            <span class="map-block mb2"></span>
+            <span class="map-block mb3"></span>
+            <span class="map-block mb4"></span>
+          </div>
+          <div class="pin" aria-hidden="true">
+            <span class="pin-ring"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-label"><b>Gami</b><span>Canceleiro, 9</span></span>
+          </div>
+          <div class="map-cta">
+            <span>Rúa do Canceleiro, 9 · 36201 Vigo</span>
+            <a href="https://maps.app.goo.gl/Bx5o1eCs8eZjUEjw6" target="_blank" rel="noopener">Ver mapa <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENCARGOS -->
+  <section class="section ask" id="encargos">
+    <div class="wrap ask-grid">
+      <div class="ask-copy reveal">
+        <p class="kicker">Encarga tu libro</p>
+        <h2>Dinos qué buscas. Nosotros lo encontramos.</h2>
+        <p>Rellena el formulario y te contestamos con disponibilidad y precio. También puedes llamarnos: a veces una conversación resuelve más que diez búsquedas.</p>
+        <p class="small">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></svg>
+          <span>No hace falta que sepas el título exacto. Cuéntanos qué tema, autor o materia buscas y nosotros ponemos el resto.</span>
+        </p>
+        <p class="small">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <span>Sin compromiso. Si no lo encontramos, te lo decimos claro.</span>
+        </p>
+      </div>
+
+      <form id="ask-form" class="reveal" style="--d:100ms" novalidate>
+        <div class="form-ok" id="form-ok" role="status">Se abrirá WhatsApp con tu consulta preparada. En la web final se enviará al correo de la librería.</div>
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Tu nombre *</label>
+            <input id="name" name="name" type="text" autocomplete="name" required placeholder="Nombre y apellidos">
+          </div>
+          <div class="field">
+            <label for="contact">Teléfono o email *</label>
+            <input id="contact" name="contact" type="text" autocomplete="tel" required placeholder="Para contestarte">
+          </div>
+        </div>
+        <div class="field">
+          <label for="query">¿Qué buscas? *</label>
+          <input id="query" name="query" type="text" required placeholder="Título, autor, materia o regalo">
+        </div>
+        <div class="field">
+          <label for="message">Cuéntanos un poco más</label>
+          <textarea id="message" name="message" placeholder="Edición, curso, plazo, si es para regalar…"></textarea>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="privacy" required>
+          <span>He leído y acepto la <a href="#legal">política de privacidad</a>. Usaremos tus datos solo para responderte.</span>
+        </label>
+        <button class="btn btn-wa" type="submit" style="width:100%">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.5-.6c.1-.2.1-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.7 4.3 3.8.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3Z"/></svg>
+          Enviar consulta
+        </button>
+        <p class="form-note">Formulario de demostración: se abrirá WhatsApp con el mensaje preparado. En la web final se usará el número de WhatsApp Business de la librería.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot" id="legal">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="Librería Gami, inicio">
+          <span class="brand-mark" aria-hidden="true">G</span>
+          <span><span class="brand-name">Gami</span><span class="brand-sub">Papelería · Librería</span></span>
+        </a>
+        <p>Libros, papelería y plumas estilográficas en el centro de Vigo. Una librería de barrio, con atención de verdad.</p>
+      </div>
+      <div class="foot-col">
+        <h4>La librería</h4>
+        <ul>
+          <li><a href="#libreria">Quiénes somos</a></li>
+          <li><a href="#encontraras">Qué encontrarás</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#opiniones">Opiniones</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Información</h4>
+        <ul>
+          <li><a href="#visitanos">Horario y ubicación</a></li>
+          <li><a href="#encargos">Encargos</a></li>
+          <li><a href="#" aria-disabled="true">Aviso legal</a></li>
+          <li><a href="#" aria-disabled="true">Privacidad y cookies</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contacto</h4>
+        <address>
+          Rúa do Canceleiro, 9<br>
+          36201 Vigo, Pontevedra<br>
+          <a href="tel:+34986225292">986 22 52 92</a><br>
+          <a href="https://maps.app.goo.gl/Bx5o1eCs8eZjUEjw6" target="_blank" rel="noopener">Cómo llegar ↗</a>
+        </address>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Papelería Librería Gami · Vigo</span>
+      <span>Demostración de propuesta · No es la web definitiva</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/34986225292?text=Hola%2C%20quer%C3%ADa%20hacer%20una%20consulta%20a%20la%20librer%C3%ADa." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a la librería">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.5-.6c.1-.2.1-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.7 4.3 3.8.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3Z"/></svg>
+  <span>Escríbenos</span>
+</a>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BookStore",
+  "name": "Papelería Librería Gami",
+  "description": "Papelería y librería en el centro de Vigo. Libros, material escolar, plumas estilográficas y encargos.",
+  "telephone": "+34986225292",
+  "priceRange": "€",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rúa do Canceleiro, 9",
+    "addressLocality": "Vigo",
+    "addressRegion": "Pontevedra",
+    "postalCode": "36201",
+    "addressCountry": "ES"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 42.2376967, "longitude": -8.7141591 },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "13:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "17:00", "closes": "20:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "13:30" }
+  ],
+  "sameAs": ["https://maps.app.goo.gl/Bx5o1eCs8eZjUEjw6"]
+}
+</script>
+
+<script>
+  // Año
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Menú móvil
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  burger.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Sombra de cabecera
+  const head = document.querySelector('.site-head');
+  const onScroll = () => head.classList.toggle('stuck', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Día de hoy en el horario
+  const today = new Date().getDay();
+  const todayRow = document.querySelector(`.hours tr[data-day="${today}"]`);
+  if (todayRow) {
+    todayRow.classList.add('is-today');
+    const cell = todayRow.querySelector('td');
+    const tag = document.createElement('span');
+    tag.className = 'today-tag';
+    tag.textContent = 'Hoy';
+    cell.appendChild(tag);
+  }
+
+  // Reveal al hacer scroll (modo estático para capturas: ?static)
+  const forceStatic = new URLSearchParams(location.search).has('static');
+  if (forceStatic) document.documentElement.classList.add('force-static');
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !forceStatic && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(el => io.observe(el));
+  } else {
+    items.forEach(el => el.classList.add('in'));
+  }
+
+  // Formulario de demostración -> WhatsApp
+  const form = document.getElementById('ask-form');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const name = document.getElementById('name').value.trim();
+    const contact = document.getElementById('contact').value.trim();
+    const query = document.getElementById('query').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const text = `Hola, soy ${name}. Busco: ${query}. ${message ? message + '. ' : ''}Mi contacto: ${contact}.`;
+    const url = `https://wa.me/34986225292?text=${encodeURIComponent(text)}`;
+    document.getElementById('form-ok').classList.add('show');
+    window.open(url, '_blank', 'noopener');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+# Dependencias y artefactos
+node_modules/
+.next/
+out/
+dist/
+coverage/
+.turbo/
+*.tsbuildinfo
+.vercel/
+.wrangler/
+
+# Entorno y secretos
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Logs y sistema
+*.log
+.DS_Store
+Thumbs.db
+
+# Python / scripts
+__pycache__/
+*.pyc
+
+# Base de datos y backups
+*.dump
+*.sql.gz
+backups/
+
+# Tests y herramientas
+playwright-report/
+test-results/

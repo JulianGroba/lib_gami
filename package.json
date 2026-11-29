@@ -1,0 +1,28 @@
+{
+  "name": "lib-gami",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @gami/web",
+    "build": "npm run build -w @gami/web",
+    "start": "npm run start -w @gami/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:supabase": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-supabase.ps1",
+    "import:books": "tsx scripts/import-books.ts"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "csv-parse": "^6.1.0",
+    "tsx": "^4.20.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

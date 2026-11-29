@@ -1,0 +1,6 @@
+titulo,autor,isbn,editorial,precio,stock,estanteria,nota,disponibilidad,portada_url,destacado,orden,activo
+La sombra del viento,Carlos Ruiz Zafón,,Planeta,,,narrativa,"Una novela para perderse en la Barcelona de posguerra.",consultar,,si,1,si
+El principito,Antoine de Saint-Exupéry,,Salamandra,,,infantil,"Un libro que se lee distinto a cada edad.",consultar,,si,1,si
+A esmorga,Eduardo Blanco-Amor,,Galaxia,,,galicia,"Una de las grandes novelas de la literatura gallega.",consultar,,si,1,si
+Cartas a un joven poeta,Rainer Maria Rilke,,Alianza,,,escritura,"Para quien empieza a escribir o necesita recordar por qué lo hace.",consultar,,si,1,si
+Libro de ejemplo con ISBN,Autora de ejemplo,9780000000002,Editorial de ejemplo,18.50,3,narrativa,"Fila de ejemplo con ISBN y stock. Sustituir por datos reales.",disponible,,no,99,no
